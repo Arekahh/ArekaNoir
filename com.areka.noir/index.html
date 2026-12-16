@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>ArekaNoir</title><link rel="stylesheet" href="style.css" /></head>
+<body>
+<header class="top">
+  <nav class="switch" role="tablist" aria-label="Choose tool">
+    <button id="swGrade" role="tab" aria-controls="ng" aria-selected="true">NodeGrade</button>
+    <button id="swMask" role="tab" aria-controls="mt" aria-selected="false">MaskTracker</button>
+    <button id="swTools" role="tab" aria-controls="tl" aria-selected="false">Tools</button>
+    <button id="swSubs" role="tab" aria-controls="sb" aria-selected="false">Subtitle</button>
+    <button id="swSep" role="tab" aria-controls="sp" aria-selected="false">Separate</button>
+  </nav>
+  <span class="brand"><img src="img/AreNoir_Diamond.svg" alt="" />ArekaNoir</span>
+  <span id="mt-device" class="chip">Loading AI...</span>
+</header>
+<main id="ng" class="app grade" role="tabpanel">
+  <div class="left">
+    <div class="bar">
+      <button id="ng-btnLoad" class="primary">Load selected clip</button>
+      <button id="ng-btnBypass" aria-pressed="false">Before</button>
+      <button id="ng-btnHighlight" aria-pressed="false">View matte</button>
+    </div>
+    <div class="stage">
+      <canvas id="ng-view" width="640" height="360"></canvas>
+      <canvas id="ng-overlay" width="640" height="360" aria-label="Power window editor"></canvas>
+    </div>
+    <div class="bar autobar"><span class="lbl">Auto</span>
+      <button id="ng-btnAuto" class="primary">Auto grade</button>
+      <button id="ng-btnAutoRef">Match reference image</button>
+    </div>
+    <div class="field"><label for="ng-time">Frame</label><input type="range" id="ng-time" min="0" max="0" step="1" value="0" /><output id="ng-timeOut">0</output></div>
+    <canvas id="ng-scope" width="512" height="128" aria-label="Luma waveform"></canvas>
+    <progress id="ng-progress" hidden aria-label="Progress"></progress>
+    <div id="ng-status" class="status" role="status" aria-live="polite">Select one clip in the timeline, then load it.</div>
+    <div class="bar">
+      <button id="ng-btnRender" class="primary" disabled>Render to timeline</button>
+      <button id="ng-btnLut">Export LUT</button>
+      <button id="ng-btnCancel" hidden>Cancel</button>
+    </div>
+  </div>
+
+  <div class="right">
+    <section class="card">
+      <div id="ng-graph" class="graph" aria-label="Node graph"></div>
+      <div class="bar tools" role="toolbar" aria-label="Node tools">
+        <span class="grp"><button id="ng-btnSerial" title="Add serial node (Alt+S)">+ Serial</button>
+        <button id="ng-btnParallel" title="Add parallel node (Alt+P)">+ Parallel</button>
+        <button id="ng-btnLayer" title="Add layer node (Alt+L)">+ Layer</button></span>
+        <span class="grp"><button id="ng-btnToggle" title="Enable / bypass node (Ctrl+D)">On/Off</button>
+        <button id="ng-btnResetNode" title="Reset this node">Reset</button>
+        <button id="ng-btnDelete" title="Delete node (Delete)">Delete</button>
+        <button id="ng-btnUndo" title="Undo (Ctrl+Z)">Undo</button></span>
+      </div>
+      <div class="hint">Drag nodes to move, drag a dot onto another node to connect, click a wire to cut it. Shortcuts: Alt+S / Alt+P / Alt+L add nodes, Ctrl+D bypass, Delete remove, Ctrl+Z undo.</div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button role="tab" data-tab="primary" aria-selected="true">Wheels</button>
+      <button role="tab" data-tab="curves" aria-selected="false">Curves</button>
+      <button role="tab" data-tab="qual" aria-selected="false">Qualifier</button>
+      <button role="tab" data-tab="window" aria-selected="false">Window</button>
+    </nav>
+
+    <section class="card" data-pane="primary">
+      <div id="ng-wheels" class="wheels"></div>
+      <div class="hint">Double-click a wheel or slider to reset it.</div>
+      <div id="ng-sliders"></div>
+    </section>
+
+    <section class="card" data-pane="curves" hidden>
+      <div class="tabs" id="ng-channels">
+        <button data-ch="y" aria-pressed="true">RGB</button><button data-ch="r" aria-pressed="false">R</button>
+        <button data-ch="g" aria-pressed="false">G</button><button data-ch="b" aria-pressed="false">B</button>
+      </div>
+      <canvas id="ng-curve" width="320" height="320" aria-label="Custom curve"></canvas>
+      <div class="hint">Click: add a point. Drag: move it. Right-click: delete a point.</div>
+    </section>
+
+    <section class="card" data-pane="qual" hidden>
+      <label class="bar"><input type="checkbox" id="ng-qualOn" /> Enable qualifier</label>
+      <div class="hint">Click a color in the preview to sample it.</div>
+      <div id="ng-qualSliders"></div>
+      <label class="bar"><input type="checkbox" id="ng-qualInvert" /> Invert</label>
+    </section>
+
+    <section class="card" data-pane="window" hidden>
+      <div class="bar">
+        <select id="ng-winType" aria-label="Window shape">
+          <option value="none">No window</option><option value="ellipse">Ellipse</option>
+          <option value="rect">Rectangle</option><option value="poly">Pen (freehand)</option>
+        </select>
+        <button id="ng-btnClearPoints">Clear pen points</button>
+      </div>
+      <div class="hint">Ellipse/rectangle: drag the center to move it, the white dots to resize.<br>Pen: click to add a point, drag a point to move it.</div>
+      <div id="ng-winSliders"></div>
+      <label class="bar"><input type="checkbox" id="ng-winInvert" /> Invert (grade outside the window)</label>
+      <button id="ng-btnTrack" disabled>Track window</button>
+    </section>
+  </div>
+</main>
+<main id="mt" class="app mask" role="tabpanel" hidden>
+  
+
+  <div class="tabs" role="tablist" aria-label="Mode">
+    <button id="mt-tabMask" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="5"/></svg>Masking</button>
+    <button id="mt-tabTrack" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Tracking</button>
+  </div>
+
+  <section class="card">
+    <button id="mt-btnLoad" class="primary">Load selected clip</button>
+    <div class="stage">
+      <canvas id="mt-preview" width="16" height="4" aria-label="Clip frame. Click to pick an object."></canvas>
+      <div id="mt-empty" class="empty">Select one clip in the timeline, then load it.</div>
+    </div>
+    <div class="row">
+      <span class="hint">Left-click: include. Right-click: exclude.</span>
+      <span class="row">
+        <button id="mt-btnUndo" class="ghost" disabled>Undo</button>
+        <button id="mt-btnReset" class="ghost" disabled>Reset</button>
+      </span>
+    </div>
+  </section>
+
+  <section id="mt-paneMask" class="card" role="tabpanel">
+    <div class="field"><label for="mt-output">Output</label>
+      <select id="mt-output">
+        <option value="cutout">Transparent cutout (ready to use)</option>
+        <option value="matte">Black and white matte</option>
+      </select></div>
+    <div class="field"><label for="mt-quality">Quality</label>
+      <select id="mt-quality">
+        <option value="512">Fast</option>
+        <option value="768">Balanced</option>
+        <option value="1024">Sharp (slowest)</option>
+      </select></div>
+    <div class="field"><label for="mt-feather">Feather</label><input type="range" id="mt-feather" min="0" max="20" value="1" /><output id="mt-featherOut">1</output></div>
+    <div class="field"><label for="mt-expand">Expand</label><input type="range" id="mt-expand" min="-20" max="20" value="0" /><output id="mt-expandOut">0</output></div>
+    <label class="check"><input type="checkbox" id="mt-invert" />Invert mask (remove the object)</label>
+    <button id="mt-btnMask" class="primary" disabled>Create mask</button>
+    <button id="mt-btnInsert" disabled>Insert into timeline</button>
+  </section>
+
+  <section id="mt-paneTrack" class="card" role="tabpanel" hidden>
+    <div class="toggles" role="group" aria-label="Follow">
+      <label class="toggle"><input type="checkbox" id="mt-optPos" checked /><span>Position</span></label>
+      <label class="toggle"><input type="checkbox" id="mt-optRot" checked /><span>Rotation</span></label>
+      <label class="toggle"><input type="checkbox" id="mt-optScale" checked /><span>Scale</span></label>
+    </div>
+    <div class="field"><label for="mt-engine">Mode</label>
+      <select id="mt-engine">
+        <option value="flow">Fast (rigid objects)</option>
+        <option value="sam">Accurate (hands, people)</option>
+      </select></div>
+    <div class="field"><label for="mt-smooth">Smooth</label><input type="range" id="mt-smooth" min="0" max="10" value="1" /><output id="mt-smoothOut">1</output></div>
+    <button id="mt-btnTrack" class="primary" disabled>Track</button>
+    <span class="hint">When it finishes, select a text or sticker clip in the timeline, put it at its starting position, then:</span>
+    <button id="mt-btnApply" disabled>Paste to selected clip</button>
+  </section>
+
+  <div class="statusbar">
+    <progress id="mt-bar" hidden aria-label="Progress"></progress>
+    <div class="row">
+      <div id="mt-status" class="status" role="status" aria-live="polite">Starting AI...</div>
+      <button id="mt-btnCancel" hidden>Cancel</button>
+    </div>
+  </div>
+</main>
+<main id="tl" class="tool" role="tabpanel" hidden></main>
+<main id="sb" class="tool" role="tabpanel" hidden></main>
+<main id="sp" class="tool" role="tabpanel" hidden></main>
+<script src="js/CSInterface.js"></script>
+<script src="js/grade.js"></script>
+<script src="js/mask.js"></script>
+<script src="js/easing.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/subtitle.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

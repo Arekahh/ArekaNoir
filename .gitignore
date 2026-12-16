@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pt
+install.log
+python.txt
+.DS_Store
+Thumbs.db

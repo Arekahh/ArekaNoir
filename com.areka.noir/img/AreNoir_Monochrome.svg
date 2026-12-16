@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-label="AreNoir Monochrome Logo"><title>AreNoir Monochrome Logo</title><g transform="translate(50 40)"><g stroke-linecap="round" stroke-linejoin="round">
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M322 468 C266 491 226 553 197 635 C165 725 121 815 77 806 C34 798 27 744 46 695 C63 651 99 612 137 594 C162 582 181 591 173 611 C169 623 157 629 150 623" stroke="#111111" stroke-width="24"/>
+  <path d="M319 474 C284 512 273 559 264 594 C251 640 240 673 219 679 C199 685 191 668 205 650" stroke="#111111" stroke-width="14"/>
+  <path d="M678 500 C732 487 766 453 788 411 C807 374 821 344 849 348 C866 351 864 369 852 385 C842 399 826 405 811 398" stroke="#111111" stroke-width="22"/>
+  <path d="M682 570 C724 654 772 735 830 753 C888 770 928 710 927 623 C925 515 911 385 944 251 C962 178 994 128 1032 119 C1060 112 1072 135 1055 158 C1045 173 1028 176 1018 165" stroke="#111111" stroke-width="27"/>
+</g>
+<path d="M500 70 L500 1020 L316 500 Z" fill="#111111"/><path d="M500 70 L684 500 L500 1020 Z" fill="#777777"/><path d="M500 42 L684 500 L500 1035 L316 500 Z" fill="none" stroke="#111111" stroke-width="22"/><path d="M500 70 L500 1020" stroke="#111111" stroke-width="5" opacity=".18"/></g></g></svg>

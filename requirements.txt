@@ -1,0 +1,6 @@
+# Installed by INSTALL.bat (torch is installed separately because the wheel index depends on your GPU)
+ultralytics
+imageio-ffmpeg
+numpy
+opencv-python
+faster-whisper
