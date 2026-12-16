@@ -1,4 +1,4 @@
-<p align="center"><img src="com.areka.noir/img/AreNoir_Wordmark.svg" width="320" alt="ArekaNoir" /></p>
+<p align="center"><img src="com.areka.noir/img/ArekaNoir_Wordmark.svg" width="320" alt="ArekaNoir" /></p>
 
 <p align="center"><b>Node color grading, SAM 2 masking and tracking, fast editing tools, offline subtitles and layer separation, all inside Adobe Premiere Pro.</b><br/>
 Free, open source, runs locally on your own machine.</p>
